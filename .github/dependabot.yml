@@ -5,9 +5,17 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-       typescript-eslint-plugins:
-          patterns:
-            - "@typescript-eslint*"
+      lint-and-format:
+        patterns:
+          - "*eslint*"
+          - "prettier"
+        update-types:
+          - "minor"
+          - "patch"
+      # Fallback so the parser and plugin still move together on major updates
+      typescript-eslint-plugins:
+        patterns:
+          - "@typescript-eslint*"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
